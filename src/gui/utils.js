@@ -141,13 +141,15 @@ async function build (options) {
     for ( let i = 0; i < js_paths.length; i++ ) {
         main_array.push(path.join(__dirname, 'src', js_paths[i]));
     }
+    const base_config = await BaseConfig({
+        ...options,
+        env: PUTER_ENV,
+    });
     const webpack_opts = {
-        ...(await BaseConfig({
-            ...options,
-            env: PUTER_ENV,
-        })),
+        ...base_config,
         mode: 'production',
         optimization: {
+            ...base_config.optimization,
             minimize: true,
         },
     };
