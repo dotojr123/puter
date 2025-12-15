@@ -73,6 +73,18 @@ module.exports = async (options = {}) => {
         path: path.resolve(__dirname, '../dist'),
         filename: 'bundle.min.js',
     };
+    config.optimization = {
+        splitChunks: {
+            cacheGroups: {
+                commons: {
+                    test: /[\\/]node_modules[\\/]/,
+                    name: 'vendors',
+                    chunks: 'all',
+                    filename: 'vendors.bundle.min.js',
+                },
+            },
+        },
+    };
     config.plugins = [
         await EmitPlugin({
             options,

@@ -39,7 +39,9 @@ module.exports = {
             if ( instance.modules[name] ) {
                 return instance.modules[name];
             }
-            return require(name);
+            // eslint-disable-next-line
+            const req = typeof __non_webpack_require__ !== 'undefined' ? __non_webpack_require__ : require;
+            return req(name);
         };
     },
 };
